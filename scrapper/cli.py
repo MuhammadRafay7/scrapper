@@ -349,6 +349,8 @@ def cmd_mail_status(args) -> None:
 def cmd_mail_sent(args) -> None:
     """Everyone contacted so far, as JSON. Reads the append-only ledger."""
     import json
+import utils.transport
+import utils.session
     cfg = campaign_mod.CampaignConfig.load(args.config)
     path = cfg.resolve(cfg.sent_json)
     if not path.exists():
